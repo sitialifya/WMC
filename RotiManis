@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SweetBites Bakery - Toko Roti & Kue Manis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #FF8E9E;
+            --primary-light: #FFA1AC;
+            --secondary-color: #FFF5E4;
+            --accent-color: #84544B;
+            --bg-base: #FDFBF7;
+            --text-dark: #4A3434;
+            --text-light: #A08484;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 60px; /* Ruang untuk bottom menu */
+            position: relative;
+        }
+
+        /* --- NAVIGATION HEADER (TOP APPS MENU) --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 4px 20px rgba(132, 84, 75, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .left-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: all 0.25s ease;
+        }
+
+        /* Animasi Moveover / Hover */
+        .icon-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        /* Submenu Dropdown */
+        .submenu-wrapper {
+            position: relative;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 45px;
+            background-color: var(--white);
+            box-shadow: 0 10px 25px rgba(132, 84, 75, 0.15);
+            border-radius: 12px;
+            width: 180px;
+            z-index: 101;
+            overflow: hidden;
+            border: 1px solid rgba(132, 84, 75, 0.1);
+            animation: fadeInDown 0.2s ease forwards;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .submenu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .submenu a:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* --- BURGER MENU (SIDE DRAWER) --- */
+        .drawer-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(74, 52, 52, 0.4);
+            z-index: 199;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100%;
+            background-color: var(--white);
+            z-index: 200;
+            transition: transform 0.3s ease;
+            padding: 25px;
+            box-shadow: 5px 0 25px rgba(74, 52, 52, 0.1);
+        }
+
+        .drawer.open {
+            transform: translateX(300px);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .drawer-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        /* Moveover Drawer */
+        .drawer-menu-item:hover, .drawer-menu-item.active {
+            background-color: var(--secondary-color);
+            padding-left: 24px;
+            color: var(--accent-color);
+        }
+
+        /* --- MAIN LAYOUT CONTAINER --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* --- TABS BAR --- */
+        .tabs-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+
+        .tab-item {
+            padding: 10px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-light);
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.25s ease;
+        }
+
+        .tab-item.active {
+            color: var(--white);
+            background-color: var(--accent-color);
+        }
+
+        /* --- CONTENT AREA & GRID CARDS --- */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .page-view {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Website Card Design */
+        .card {
+            background-color: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(132, 84, 75, 0.04);
+            border: 1px solid rgba(245, 230, 216, 0.6);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* Moveover / Hover pada Card */
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(132, 84, 75, 0.1);
+        }
+
+        .card-img-holder {
+            height: 180px;
+            background: linear-gradient(135deg, #FFF, var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            position: relative;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .card-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .delete-btn {
+            color: #FF7676;
+            background-color: #FFEAEA;
+            border: none;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.1);
+            background-color: #FFD5D5;
+        }
+
+        /* --- REFRESH LOADING SPINNER --- */
+        .refreshing-spinner {
+            display: none;
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 40px 0;
+            color: var(--primary-color);
+        }
+
+        .spinning {
+            animation: spin 0.8s linear infinite;
+            font-size: 2.5rem;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* --- UNDO TOAST BAR --- */
+        .undo-toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(150px);
+            background-color: #3A2A2A;
+            color: var(--white);
+            padding: 16px 28px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            z-index: 150;
+            opacity: 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .undo-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .undo-btn {
+            background-color: var(--primary-color);
+            border: none;
+            color: var(--white);
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        .undo-btn:hover { background-color: var(--primary-light); }
+
+        /* --- BOTTOM FIXED NAV MENU --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            padding: 12px 0;
+            box-shadow: 0 -4px 20px rgba(132, 84, 75, 0.06);
+            z-index: 90;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-weight: 700;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px 16px;
+            border-radius: 20px;
+            transition: all 0.2s;
+        }
+
+        .nav-item.active, .nav-item:hover {
+            color: var(--primary-color);
+            background-color: var(--secondary-color);
+        }
+
+        .nav-item span {
+            font-size: 1.3rem;
+            transition: transform 0.2s ease;
+        }
+        
+        /* Moveover di Bottom Menu */
+        .nav-item:hover span {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="left-nav">
+                <button class="icon-btn" onclick="toggleDrawer(true)">
+                    <span class="material-icons">menu</span>
+                </button>
+                <div class="logo" onclick="switchMainPage(null, 'home')">SweetBites Bakery</div>
+            </div>
+            
+            <div class="submenu-wrapper">
+                <button class="icon-btn" onclick="toggleSubmenu(event)">
+                    <span class="material-icons">more_vert</span>
+                </button>
+                <div class="submenu" id="topSubmenu">
+                    <a href="#" onclick="triggerRefresh(event)">
+                        <span class="material-icons">refresh</span>Refresh Menu
+                    </a>
+                    <a href="#" onclick="renderSubpage('Pengaturan', 'Halaman Pengaturan Akun dan Preferensi Toko.', 'settings')">
+                        <span class="material-icons">settings</span>Pengaturan
+                    </a>
+                    <a href="#" onclick="renderSubpage('Bantuan', 'Butuh bantuan? Tim support kami siap melayani Anda.', 'help_outline')">
+                        <span class="material-icons">help_outline</span>Bantuan Resmi
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+    <div class="drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <h3 style="color: var(--accent-color);">Navigasi Toko</h3>
+            <button class="icon-btn" onclick="toggleDrawer(false)">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <nav>
+            <a href="#" class="drawer-menu-item active" onclick="handleDrawerClick(event, 'Katalog Kue')">
+                <span class="material-icons">cookie</span>Katalog Kue
+            </a>
+            <a href="#" class="drawer-menu-item" onclick="handleDrawerClick(event, 'Promo Spesial')">
+                <span class="material-icons">local_fire_department</span>Promo Spesial
+            </a>
+            <a href="#" class="drawer-menu-item" onclick="handleDrawerClick(event, 'Riwayat Pesanan')">
+                <span class="material-icons">history</span>Riwayat Belanja
+            </a>
+            <a href="#" class="drawer-menu-item" onclick="handleDrawerClick(event, 'Sweet Points')">
+                <span class="material-icons">loyalty</span>Sweet Points Bonus
+            </a>
+        </nav>
+    </div>
+
+    <main class="main-container">
+
+        <div class="refreshing-spinner" id="refreshSpinner">
+            <span class="material-icons spinning">refresh</span>
+            <p style="font-size: 1rem; margin-top: 10px; font-weight:700;">Memuat ulang produk segar...</p>
+        </div>
+
+        <div id="homePage">
+            <div class="tabs-bar">
+                <div class="tab-item active" onclick="switchTab(event, 'tab-roti')">Kategori Roti Manis</div>
+                <div class="tab-item" onclick="switchTab(event, 'tab-cake')">Kategori Cake & Tart</div>
+            </div>
+
+            <div id="tab-roti" class="tab-content active">
+                <div class="card" id="item-1">
+                    <div class="card-img-holder">
+                        <span>🍞</span>
+                        <div class="card-badge">Terlaris</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Roti Sobek Cokelat Premium</div>
+                        <div class="card-meta">
+                            <div class="card-price">Rp 18.000</div>
+                            <button class="delete-btn" onclick="removeItem('item-1', 'Roti Sobek Cokelat Premium')">
+                                <span class="material-icons">delete_outline</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" id="item-2">
+                    <div class="card-img-holder"><span>🥐</span></div>
+                    <div class="card-body">
+                        <div class="card-title">Croissant Almond Butter</div>
+                        <div class="card-meta">
+                            <div class="card-price">Rp 25.000</div>
+                            <button class="delete-btn" onclick="removeItem('item-2', 'Croissant Almond Butter')">
+                                <span class="material-icons">delete_outline</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" id="item-3">
+                    <div class="card-img-holder">
+                        <span>🍩</span>
+                        <div class="card-badge">Promo Spesial</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Donat Glaze Strawberry</div>
+                        <div class="card-meta">
+                            <div class="card-price">Rp 12.000</div>
+                            <button class="delete-btn" onclick="removeItem('item-3', 'Donat Glaze Strawberry')">
+                                <span class="material-icons">delete_outline</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-cake" class="tab-content">
+                <div class="card" id="item-4">
+                    <div class="card-img-holder"><span>🍰</span></div>
+                    <div class="card-body">
+                        <div class="card-title">Strawberry Shortcake Slices</div>
+                        <div class="card-meta">
+                            <div class="card-price">Rp 35.000</div>
+                            <button class="delete-btn" onclick="removeItem('item-4', 'Strawberry Shortcake Slices')">
+                                <span class="material-icons">delete_outline</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card" id="item-5">
+                    <div class="card-img-holder">
+                        <span>🧁</span>
+                        <div class="card-badge">Varian Baru</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Red Velvet Cupcake Vanilla</div>
+                        <div class="card-meta">
+                            <div class="card-price">Rp 15.000</div>
+                            <button class="delete-btn" onclick="removeItem('item-5', 'Red Velvet Cupcake Vanilla')">
+                                <span class="material-icons">delete_outline</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="subPageView" class="page-view">
+            <h2 id="subPageTitle" style="color: var(--accent-color); margin-bottom: 15px; font-size: 2rem;">Judul Halaman</h2>
+            <p id="subPageDesc" style="color: var(--text-light); font-size: 1.1rem; line-height: 1.6; margin-bottom: 30px;"></p>
+            <div style="font-size: 6rem;" id="subPageIcon">🍪</div>
+        </div>
+
+    </main>
+
+    <div class="undo-toast" id="undoToast">
+        <span id="toastText" style="font-weight: 700;">Item berhasil dihapus</span>
+        <button class="undo-btn" onclick="undoDelete()">Urungkan (Undo)</button>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchMainPage(event, 'home')">
+            <span class="material-icons">storefront</span>Beranda
+        </button>
+        <button class="nav-item" onclick="switchMainPage(event, 'Favorit', 'Koleksi produk roti manis penambah harimu yang paling disukai.', 'favorite_border')">
+            <span class="material-icons">favorite_border</span>Favorit Saya
+        </button>
+        <button class="nav-item" onclick="switchMainPage(event, 'Keranjang', 'Keranjang belanja Anda. Siap dipanggang dan dikirim ke rumah!', 'shopping_bag')">
+            <span class="material-icons">shopping_bag</span>Keranjang Belanja
+        </button>
+        <button class="nav-item" onclick="switchMainPage(event, 'Profil', 'Manajemen data diri pelanggan, pengaturan alamat, dan info akun SweetBites.', 'person_outline')">
+            <span class="material-icons">person_outline</span>Profil Akun
+        </button>
+    </nav>
+
+    <script>
+        let lastDeletedItemId = null;
+        let lastDeletedItemElement = null;
+        let lastDeletedItemParent = null;
+        let lastDeletedItemNextSibling = null;
+        let toastTimeout;
+
+        // 1. DRAWER CONTROLLER
+        function toggleDrawer(open) {
+            const drawer = document.getElementById('sideDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            if(open) {
+                drawer.classList.add('open');
+                overlay.style.display = 'block';
+            } else {
+                drawer.classList.remove('open');
+                overlay.style.display = 'none';
+            }
+        }
+
+        function handleDrawerClick(event, menuName) {
+            toggleDrawer(false);
+            document.querySelectorAll('.drawer-menu-item').forEach(item => item.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            if(menuName === "Katalog Kue") {
+                switchMainPage(null, 'home');
+                return;
+            }
+
+            let desc = "";
+            let icon = "🍩";
+            if(menuName === "Promo Spesial") {
+                desc = "Nikmati penawaran spesial beli 2 gratis 1 untuk semua varian Roti Manis setiap akhir pekan.";
+                icon = "🔥";
+            } else if(menuName === "Riwayat Pesanan") {
+                desc = "Daftar transaksi belanja kue Anda di SweetBites Bakery dalam 30 hari terakhir masih kosong.";
+                icon = "history";
+            } else if(menuName === "Sweet Points") {
+                desc = "Kumpulkan poin dari setiap gigitan manis! Tukarkan poin Anda dengan merchandise atau kue gratis.";
+                icon = "loyalty";
+            }
+            renderSubpage(menuName, desc, icon);
+        }
+
+        // 2. SUBMENU DROPDOWN
+        function toggleSubmenu(event) {
+            event.stopPropagation();
+            const submenu = document.getElementById('topSubmenu');
+            submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+        }
+
+        window.onclick = function() {
+            document.getElementById('topSubmenu').style.display = 'none';
+        }
+
+        // 3. TABS BAR SWITCHER
+        function switchTab(event, tabId) {
+            document.querySelectorAll('.tab-item').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // 4. MAIN NAV PAGE NAVIGATION
+        function switchMainPage(event, type, desc = "", icon = "") {
+            if(event) {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                event.currentTarget.classList.add('active');
+            }
+
+            if(type === 'home') {
+                document.getElementById('homePage').style.display = 'block';
+                document.getElementById('subPageView').style.display = 'none';
+                
+                document.querySelectorAll('.drawer-menu-item').forEach(item => item.classList.remove('active'));
+                document.querySelector('.drawer-menu-item:first-child').classList.add('active');
+            } else {
+                renderSubpage(type, desc, icon);
+            }
+        }
+
+        function renderSubpage(title, desc, icon) {
+            document.getElementById('homePage').style.display = 'none';
+            const subView = document.getElementById('subPageView');
+            subView.style.display = 'block';
+            
+            document.getElementById('subPageTitle').innerText = title;
+            document.getElementById('subPageDesc').innerText = desc;
+            
+            const iconBox = document.getElementById('subPageIcon');
+            if(['settings', 'help_outline', 'history', 'loyalty'].includes(icon)) {
+                iconBox.innerHTML = `<span class="material-icons" style="font-size:6rem; color:var(--text-light);">${icon}</span>`;
+            } else {
+                iconBox.innerText = icon;
+            }
+        }
+
+        // 5. REFRESH SIMULATION
+        function triggerRefresh(event) {
+            event.preventDefault();
+            const spinner = document.getElementById('refreshSpinner');
+            const homeView = document.getElementById('homePage');
+            const subView = document.getElementById('subPageView');
+            
+            const currentView = homeView.style.display !== 'none' ? homeView : subView;
+            currentView.style.display = 'none';
+            spinner.style.display = 'block';
+            
+            setTimeout(() => {
+                spinner.style.display = 'none';
+                currentView.style.display = 'block';
+            }, 1000);
+        }
+
+        // 6. DELETE & UNDO INTERACTION
+        function removeItem(id, itemName) {
+            const item = document.getElementById(id);
+            if (!item) return;
+
+            lastDeletedItemId = id;
+            lastDeletedItemElement = item;
+            lastDeletedItemParent = item.parentNode;
+            lastDeletedItemNextSibling = item.nextSibling;
+
+            item.style.transition = "all 0.3s ease";
+            item.style.transform = "scale(0.7)";
+            item.style.opacity = "0";
+            
+            setTimeout(() => {
+                if (item.parentNode) {
+                    lastDeletedItemParent.removeChild(item);
+                }
+            }, 250);
+
+            const toast = document.getElementById('undoToast');
+            document.getElementById('toastText').innerText = `"${itemName}" dipindahkan dari daftar`;
+            toast.classList.add('show');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        function undoDelete() {
+            if(lastDeletedItemElement && lastDeletedItemParent) {
+                lastDeletedItemElement.style.transform = "scale(1)";
+                lastDeletedItemElement.style.opacity = "1";
+                
+                if(lastDeletedItemNextSibling) {
+                    lastDeletedItemParent.insertBefore(lastDeletedItemElement, lastDeletedItemNextSibling);
+                } else {
+                    lastDeletedItemParent.appendChild(lastDeletedItemElement);
+                }
+                
+                document.getElementById('undoToast').classList.remove('show');
+                
+                lastDeletedItemId = null;
+                lastDeletedItemElement = null;
+                lastDeletedItemParent = null;
+                lastDeletedItemNextSibling = null;
+            }
+        }
+    </script>
+</body>
+</html>
